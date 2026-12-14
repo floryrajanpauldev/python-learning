@@ -4,7 +4,7 @@ from fastapi import APIRouter, Depends, HTTPException, Path
 from pydantic import BaseModel, Field
 from sqlalchemy.orm import Session
 import models
-from database import SessionLocal, engine
+from database import Base, SessionLocal, engine
 from starlette import status
 from .auth import get_current_user
 from models import Users
@@ -13,7 +13,7 @@ router = APIRouter(
       prefix="/admin",
         tags=["admin"],
 )
-models.Base.metadata.create_all(bind=engine)  # Create the database tables based on the models
+Base.metadata.create_all(bind=engine)  # Create the database tables based on the models
 
 # get all todos from the database
 
