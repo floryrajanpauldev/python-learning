@@ -37,6 +37,7 @@ class CreateUserRequest(BaseModel):
     last_name: str
     password: str 
     role: str # Default role is "user", can be "admin" for admin users
+    phone_number: str | None = None  # Optional phone number field
 
 class Token(BaseModel):
     access_token: str
@@ -52,7 +53,7 @@ class UserResponse(BaseModel):
     last_name: str | None = None
     is_active: bool
     role: str | None = None
-
+    phone_number: str | None = None
 def get_db():
     db = SessionLocal()
     try:
@@ -117,7 +118,8 @@ async def create_user(create_user_request: CreateUserRequest, db: db_dependency)
         last_name=create_user_request.last_name,
         hashed_password=bcrypt_context.hash(create_user_request.password),  # Hash the password before storing it
         role=create_user_request.role,
-        is_active=True  # Set the user as active by default
+        is_active=True,  # Set the user as active by default
+        phone_number=create_user_request.phone_number  # Store the phone number if provided
     )
 
     db.add(create_user_model)
