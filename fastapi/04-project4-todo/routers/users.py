@@ -31,6 +31,9 @@ class ChangePasswordRequest(BaseModel):
     password: str = Field(min_length=6)
     new_password: str = Field(min_length=6)
 
+class ChangePhoneNumberRequest(BaseModel):
+    phone_number: str = Field(max_length=20)
+
 @router.get("/users", status_code=status.HTTP_200_OK)
 async def read_all_users(user: user_dependency, db: db_dependency):
     if user.role != "admin":
@@ -55,3 +58,21 @@ async def change_user_password(
     user_to_update.hashed_password = bcrypt_context.hash(password_request.new_password)
     db.commit()
     return {"detail": "Password updated successfully"}
+
+#change phonenumber
+
+@router.put("/phonenumber/{user_id}", status_code=status.HTTP_204_NO_CONTENT)
+async def change_user_phone_number(
+    user: user_dependency,
+    db: db_dependency,
+    request: ChangePhoneNumberRequest,
+    user_id: int = Path(gt=0),
+):
+    if user is None or user.role != "admin":
+        raise HTTPException(status_code=403, detail="Insufficient permissions")
+    user_model = db.query(models.Users).filter(models.Users.id == user_id).first()
+    if user_model is None:
+        raise HTTPException(status_code=404, detail="User not found")
+    user_model.phone_number = request.phone_number
+    db.add(user_model)
+    db.commit()

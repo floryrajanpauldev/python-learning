@@ -15,6 +15,7 @@ class Users(Base):
     hashed_password = Column(String)  # Store the hashed password
     is_active = Column(Boolean, default=True)  # True for active users, False for inactive users
     role = Column(String, default="user")  # Default role is "user", can be "admin" for admin users
+    phone_number = Column(String(length=20), nullable=True)  # New column for phone number, can be null
 
 class Todos(Base):
     __tablename__ = "todos"
