@@ -21,6 +21,14 @@ app.dependency_overrides[get_db] = override_get_db
 client = TestClient(app)
 
 
+def test_login_page_renders_template():
+    response = client.get("/auth/login-page")
+
+    assert response.status_code == status.HTTP_200_OK
+    assert "Login" in response.text
+    assert "/static/css/base.css" in response.text
+
+
 def test_create_user():
     user_data = {
         "username": "newuser",
