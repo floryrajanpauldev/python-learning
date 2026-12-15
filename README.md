@@ -52,8 +52,12 @@ git push -u origin deployment
 | Name | FastAPI Todo Application |
 | Branch | `deployment` |
 | Runtime | Python 3 |
+| Root Directory | `fastapifullstacktodos` |
 | Build Command | `pip install -r requirements.txt` |
 | Start Command | `uvicorn main:app --host 0.0.0.0 --port $PORT` |
+
+The root directory is the folder containing both `main.py` and `requirements.txt`.
+The same settings are recorded in [`render.yaml`](./render.yaml) for Blueprint deployments.
 
 ## 6. Deploy the Application
 
