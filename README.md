@@ -1,55 +1,96 @@
-# Python Learning
+# FastAPI Deployment – Render
 
-This repository contains my Python learning notes, examples, exercises, and hands-on projects as I work through Python concepts and strengthen my programming skills. It also includes backend development using FastAPI, database integration, and full-stack web application concepts.
+This branch contains the configuration and preparation for deploying the FastAPI application to Render, a Platform as a Service (PaaS) platform.
 
-## Learning Resources
+## 1. Deployment Overview
 
-### 1. Scrimba – Python Course
+- **Application:** FastAPI
+- **Hosting Platform:** Render
+- **Source Control:** GitHub
+- **Deployment Type:** Web Service
+- **Runtime:** Python 3
 
-- **Main Learning Course:** [Scrimba Python Course](https://scrimba.com/learn-python-c03/)
-- **Documentation:** [Scrimba Python Docs](https://docs.scrimba.com/python/what-is-python#what-is-python)
+## 2. Prepare the Application
 
-### 2. Harvard University – CS50P
+Generate the dependency file:
 
-- **Course:** [CS50's Introduction to Programming with Python](https://cs50.harvard.edu/python/)
-- **Course Materials:** Lectures, problem sets, exercises, and additional Python concepts.
-- **Additional Learning:** [Python Course Video Series](https://www.youtube.com/watch?v=1yTDeXbBBiA&list=PLDVrhnY7hFVoA0N5NhRA9lPur5dxXBujy&index=7)
+```bash
+pip3 freeze > requirements.txt
+```
 
-### 3. Udemy – FastAPI Course
+This creates `requirements.txt`, containing the installed Python packages and their versions.
 
-Completed hands-on learning in backend web development using FastAPI, including database integration, authentication, API development, and HTML templates.
+## 3. Push the Deployment Branch to GitHub
 
-**Topics Covered:**
+Create and switch to the deployment branch:
 
-- FastAPI fundamentals and project setup
-- REST API development and CRUD operations
-- Path parameters and query parameters
-- Pydantic models and request validation
-- HTTP status codes and exception handling
-- Swagger UI and API documentation
-- SQLAlchemy ORM and SQLite database integration
-- Database models and relationships (one-to-many)
-- Modular application structure using APIRouter
-- User authentication and password hashing
-- JWT (JSON Web Token) authentication
-- Alembic database migrations (upgrade and downgrade)
-- Unit testing and integration testing with Pytest
-- FastAPI application testing
-- HTML templates and server-side rendering
-- Building complete HTML pages and integrating templates with FastAPI
+```bash
+git checkout -b deployment
+```
 
-**Hands-on Projects:**
+Commit and push the changes:
 
-- Book Management API – CRUD operations
-- Todo Application – Database integration and CRUD operations
-- User Authentication – Registration, login, password hashing, and JWT
-- Database Migrations – Managing database schema changes with Alembic
-- HTML Template Integration – Building full HTML pages with FastAPI
+```bash
+git add .
+git commit -m "Prepare FastAPI application for deployment"
+git push -u origin deployment
+```
 
-## Goals
+## 4. Configure Render
 
-- Continue strengthening Python programming fundamentals.
-- Build practical backend applications using FastAPI.
-- Improve database design and SQL skills.
-- Practice writing clean, maintainable, and testable code.
-- Expand full-stack development skills using Python and modern frontend technologies.
+1. Visit [Render](https://render.com/).
+2. Sign up using GitHub.
+3. Connect your GitHub repository.
+4. Select **New → Web Service**.
+5. Choose the repository containing the FastAPI application.
+6. Select the `deployment` branch.
+
+## 5. Web Service Configuration
+
+| Setting | Value |
+|---|---|
+| Name | FastAPI Todo Application |
+| Branch | `deployment` |
+| Runtime | Python 3 |
+| Build Command | `pip install -r requirements.txt` |
+| Start Command | `uvicorn main:app --host 0.0.0.0 --port $PORT` |
+
+## 6. Deploy the Application
+
+Click **Deploy Web Service**.
+
+Render will:
+
+1. Retrieve the code from GitHub.
+2. Install dependencies.
+3. Build the application.
+4. Start the FastAPI server.
+5. Provide a public application URL.
+
+## 7. Test the Deployment
+
+Open the Render application URL:
+
+```text
+https://your-app-name.onrender.com
+```
+
+FastAPI Swagger documentation:
+
+```text
+https://your-app-name.onrender.com/docs
+```
+
+## 8. Future Updates
+
+When changes are pushed to the connected deployment branch, Render can automatically deploy the updated application.
+
+```bash
+git add .
+git commit -m "Update application"
+git push origin deployment
+```
+
+## Key Takeaway
+
+The `deployment` branch contains the code we want Render to deploy. GitHub manages the source code, and Render builds and hosts the FastAPI application.
