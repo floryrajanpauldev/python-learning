@@ -12,13 +12,9 @@ This branch contains the configuration and preparation for deploying the FastAPI
 
 ## 2. Prepare the Application
 
-Generate the dependency file:
-
-```bash
-pip3 freeze > requirements.txt
-```
-
-This creates `requirements.txt`, containing the installed Python packages and their versions.
+The app's `requirements.txt` lists its runtime dependencies. Avoid generating it
+with `pip freeze`: that captures unrelated packages from your computer, including
+macOS-only packages that cannot build on Render's Linux environment.
 
 ## 3. Push the Deployment Branch to GitHub
 
